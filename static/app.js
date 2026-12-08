@@ -376,7 +376,7 @@ const THEME_CHOICES = { 1: ["legia", "rasta"], 2: ["roz", "fiolet", "latte"], 3:
 const XMAS_KIDS = [2, 3];
 function snow(on) {
   let box = document.getElementById("snow");
-  if (!on) { if (box) box.remove(); return; }
+  if (!on) { if (box) box.remove(); document.getElementById("lampki")?.remove(); return; }
   if (box) return;
   box = document.createElement("div"); box.id = "snow"; box.setAttribute("aria-hidden", "true");
   for (let i = 0; i < 22; i++) {
@@ -389,6 +389,9 @@ function snow(on) {
     box.appendChild(f);
   }
   document.body.appendChild(box);
+  const g = document.createElement("div"); g.id = "lampki"; g.setAttribute("aria-hidden", "true");
+  for (let i = 0; i < 14; i++) { const b = document.createElement("b"); b.style.animationDelay = (i % 4 * 0.45).toFixed(2) + "s"; g.appendChild(b); }
+  document.body.appendChild(g);
 }
 function applyTheme() {
   // ?motyw=... pozwala obejrzeć inny motyw bez zmiany ustawień
