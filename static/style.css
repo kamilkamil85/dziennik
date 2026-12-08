@@ -384,3 +384,30 @@ dialog form { text-align: right; }
 :root[data-theme="roz"] .date-box span { color: var(--brand); opacity: .8; }
 :root[data-theme="roz"] .tabs { background: #ffffff; border-top: 1px solid var(--line); }
 :root[data-theme="roz"] .top { background: var(--bg); }
+
+/* ---------- Święta (1.12-6.01, Hela i Jadzia): padający śnieg i zimowe akcenty ---------- */
+#snow { position: fixed; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; z-index: 4; overflow: hidden; }
+#snow i { position: absolute; top: -20px; font-style: normal; color: var(--flake, #ffffff); opacity: .85;
+  text-shadow: 0 0 2px rgba(0,0,0,.12); animation: flake linear infinite; }
+@keyframes flake { to { transform: translate(30px, 105vh) rotate(160deg); } }
+@media (prefers-reduced-motion: reduce) { #snow { display: none; } }
+:root[data-swieta] h2:not(.day-head)::before, :root[data-swieta] .day-label::before { content: "❄ "; color: var(--brand); font-style: normal; }
+:root[data-swieta] .kid.on::after { content: " ★"; }
+/* Hela, biało-różowy: róż zostaje, śnieg w kolorze pudrowego różu */
+:root[data-swieta][data-theme="roz"] { --flake: #f4a9c0; }
+:root[data-swieta][data-theme="roz"] h2:not(.day-head)::after, :root[data-swieta][data-theme="roz"] .day-label::after { content: ""; }
+:root[data-swieta][data-theme="fiolet"], :root[data-swieta][data-theme="latte"] { --flake: #c9b3ee; }
+:root[data-swieta][data-theme="magia"] { --flake: #f7e6b5; }
+/* Jadzia, dolina: ośnieżone wzgórza */
+:root[data-swieta][data-theme="dolina"] { --flake: #ffffff; }
+:root[data-swieta][data-theme="dolina"] body {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 90' preserveAspectRatio='none'%3E%3Cpath d='M0 60 Q60 20 130 48 T260 40 T400 52 V90 H0Z' fill='%23ffffff'/%3E%3Cpath d='M0 75 Q90 45 190 70 T400 66 V90 H0Z' fill='%23e3edf4'/%3E%3C/svg%3E") left 0 bottom calc(64px + env(safe-area-inset-bottom)) / 100% 90px no-repeat fixed,
+    radial-gradient(circle at 85% 6%, rgba(243,207,107,.55) 0 38px, transparent 39px),
+    linear-gradient(#cfe2ee 0, #f6f1e4 260px) fixed; }
+:root[data-swieta][data-theme="dolina"] #snow i { text-shadow: 0 0 3px rgba(63,127,166,.45); }
+@media (prefers-color-scheme: dark) {
+  :root[data-swieta][data-theme="dolina"] body {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 90' preserveAspectRatio='none'%3E%3Cpath d='M0 60 Q60 20 130 48 T260 40 T400 52 V90 H0Z' fill='%23d6dfeb'/%3E%3Cpath d='M0 75 Q90 45 190 70 T400 66 V90 H0Z' fill='%23b4c1d3'/%3E%3C/svg%3E") left 0 bottom calc(64px + env(safe-area-inset-bottom)) / 100% 90px no-repeat fixed,
+      radial-gradient(circle at 85% 6%, #f3e7b8 0 22px, transparent 23px),
+      var(--bg); }
+}

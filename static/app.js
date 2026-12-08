@@ -373,6 +373,23 @@ const LUCKY_KIDS = [2, 3];
 const THEMES = { 1: "legia", 2: "roz", 3: "dolina" };
 // Dzieci, które mogą same przełączać wygląd (przycisk z paletą u góry). Pierwszy = domyślny.
 const THEME_CHOICES = { 1: ["legia", "rasta"], 2: ["roz", "fiolet", "latte"], 3: ["dolina", "magia"] };
+const XMAS_KIDS = [2, 3];
+function snow(on) {
+  let box = document.getElementById("snow");
+  if (!on) { if (box) box.remove(); return; }
+  if (box) return;
+  box = document.createElement("div"); box.id = "snow"; box.setAttribute("aria-hidden", "true");
+  for (let i = 0; i < 22; i++) {
+    const f = document.createElement("i");
+    f.textContent = i % 3 ? "•" : "❄";
+    f.style.left = Math.round(Math.random() * 100) + "%";
+    f.style.fontSize = (8 + Math.random() * 10).toFixed(0) + "px";
+    f.style.animationDuration = (9 + Math.random() * 10).toFixed(1) + "s";
+    f.style.animationDelay = (-Math.random() * 18).toFixed(1) + "s";
+    box.appendChild(f);
+  }
+  document.body.appendChild(box);
+}
 function applyTheme() {
   // ?motyw=... pozwala obejrzeć inny motyw bez zmiany ustawień
   const choices = THEME_CHOICES[kid] || [];
@@ -380,6 +397,10 @@ function applyTheme() {
   const t = new URLSearchParams(location.search).get("motyw") || (choices.includes(saved) ? saved : "") || THEMES[kid] || "";
   $("#theme").hidden = choices.length < 2;
   document.documentElement.dataset.theme = t;
+  // Święta: od 1 grudnia do 6 stycznia, tylko u dziewczynek (?swieta=1 wymusza do testów)
+  const d = new Date(), xmas = (d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6) || new URLSearchParams(location.search).get("swieta") === "1") && XMAS_KIDS.includes(kid);
+  document.documentElement.toggleAttribute("data-swieta", xmas);
+  snow(xmas);
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.content = getComputedStyle(document.documentElement).getPropertyValue("--bar").trim() || "#1f6f5c";
 }
